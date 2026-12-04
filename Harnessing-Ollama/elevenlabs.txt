@@ -1,0 +1,11 @@
+elevenlabs
+
+Sign in to ElevenLabs using google
+
+API Key Name = Ollama harnessing
+API key = sk_c57b0ab5668a53a934334740e4573a259c42474fdd226b27
+
+Created = Dec 3
+Expires = Never
+
+Your free plan includes 10,000 credits a month for personal, non-commercial use only. Paid plans include a commercial license.

@@ -1,0 +1,101 @@
+HARNESSING OLLAMA - SETUP ON A NEW MACHINE
+==========================================
+
+This project uses Python packages, the separate Ollama application and model
+files, PDFs in the data/ directory, and (for voice scripts) ElevenLabs API
+credentials. The Python virtual environment, Chroma databases, and .env file
+are intentionally not stored in Git.
+
+
+1. INSTALL PREREQUISITES
+------------------------
+
+- Install Python 3.12 (the version used to develop this project).
+- Install Ollama from https://ollama.com/download.
+- Clone the repository, then open a terminal in the Harnessing-Ollama folder.
+
+
+2. CREATE THE PYTHON ENVIRONMENT
+--------------------------------
+
+Linux or macOS:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+
+Windows PowerShell:
+
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+
+Run the installation commands with the virtual environment activated.
+
+
+3. INSTALL AND START OLLAMA MODELS
+----------------------------------
+
+Make sure the Ollama application/service is running, then download the models:
+
+    ollama pull llama3.2
+    ollama pull nomic-embed-text
+
+These model files are managed by Ollama and are not installed by pip or listed
+in requirements.txt. The scripts may also request nomic-embed-text themselves.
+The FastEmbed version downloads its embedding model the first time it runs.
+
+
+4. CHECK THE PROJECT DATA
+-------------------------
+
+The scripts expect their input files in this project's data/ directory. The
+repository includes BOI.pdf and grocery-list examples there. Keep that folder
+and its relative layout when moving or copying the project. If a PDF is absent,
+add it to data/ or choose another PDF already in that folder.
+
+
+5. CONFIGURE ELEVENLABS (VOICE SCRIPTS ONLY)
+--------------------------------------------
+
+Create a file named .env in the project root. Add your own valid ElevenLabs API
+key and a voice ID that your account permits for API text-to-speech:
+
+    ELEVENLABS_API_KEY=your_api_key
+    ELEVENLABS_VOICE_ID=your_voice_id
+
+Do not commit or share .env. Voice generation sends text to ElevenLabs and may
+use account credits. The scripts cannot use voice output without these values.
+The Streamlit app does not require ElevenLabs credentials.
+
+
+6. RUN AN APPLICATION
+---------------------
+
+Run the Streamlit PDF assistant:
+
+    python -m streamlit run pdf-rag-streamlit.py
+
+Run the RAG voice script using Ollama's nomic-embed-text embeddings:
+
+    python final-rag-voice_ollama_embedding.py
+
+Run the alternative RAG voice script using FastEmbed:
+
+    python final-rag-voice_chroma_embed.py
+
+The voice scripts read all PDFs in data/. Their Chroma indexes are created in
+the project folder on first run and can be rebuilt; they are not required in Git.
+
+
+7. NOTES
+--------
+
+- Paths to project data and databases are based on each script's location, so
+  run commands from another working directory if needed.
+- Install Python dependencies with the project's .venv interpreter. For
+  example, `python -m pip --version` should show a path containing `.venv`.
+- If a PDF-processing script reports a missing operating-system utility,
+  install the named utility using your operating system's package manager.

@@ -1,0 +1,16 @@
+ollama
+chromadb
+pdfplumber 
+langchain
+langchain-core
+langchain-ollama
+langchain-community
+langchain_text_splitters
+langchain-classic
+unstructured[all-docs]
+fastembed
+sentence-transformers
+elevenlabs
+streamlit
+python-dotenv
+requests

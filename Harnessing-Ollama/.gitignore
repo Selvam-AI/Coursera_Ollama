@@ -1,0 +1,26 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+venv/
+
+# Editor and local agent configuration
+.vscode/
+.idea/
+.agents/skills/
+
+# Python-generated files and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local vector databases and caches (rebuildable)
+chroma_db/
+db/
+.cache/
